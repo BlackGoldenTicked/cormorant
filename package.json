@@ -1,0 +1,42 @@
+{
+  "name": "com.chaordex.cormorant",
+  "displayName": "鸬鹚 Cormorant",
+  "version": "0.1.13",
+  "description": "ChatGPT 批量出图 + 对话导出助手：按模板逐行批量触发出图，并把全部对话导出为 markdown 压缩包。",
+  "author": "zhangyu",
+  "scripts": {
+    "dev": "plasmo dev",
+    "build": "plasmo build",
+    "package": "plasmo package",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@plasmohq/storage": "^1.15.0",
+    "jszip": "^3.10.1",
+    "plasmo": "0.90.5",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.0.258",
+    "@types/node": "20.11.5",
+    "@types/react": "18.2.48",
+    "@types/react-dom": "18.2.18",
+    "typescript": "5.3.3",
+    "vitest": "^2.1.8"
+  },
+  "manifest": {
+    "name": "鸬鹚 Cormorant · ChatGPT 批量出图与导出",
+    "host_permissions": [
+      "https://chatgpt.com/*",
+      "https://chat.openai.com/*",
+      "https://*.oaiusercontent.com/*",
+      "https://*.oaistatic.com/*",
+      "https://*.blob.core.windows.net/*"
+    ],
+    "permissions": [
+      "storage"
+    ]
+  }
+}

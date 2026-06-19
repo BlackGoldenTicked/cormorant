@@ -1,0 +1,27 @@
+{
+  "extends": "plasmo/templates/tsconfig.base",
+  "exclude": [
+    "node_modules"
+  ],
+  "include": [
+    ".plasmo/index.d.ts",
+    "./**/*.ts",
+    "./**/*.tsx"
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "lib": [
+      "DOM",
+      "ES2021"
+    ],
+    "jsx": "react-jsx",
+    "types": [
+      "chrome"
+    ],
+    "paths": {
+      "~*": [
+        "./src/*"
+      ]
+    }
+  }
+}
