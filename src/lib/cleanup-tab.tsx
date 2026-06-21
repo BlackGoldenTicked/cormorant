@@ -15,6 +15,7 @@ import {
   setCleanupState,
   setConversationCache
 } from "~lib/storage"
+import { UiIcon } from "~lib/ui-icons"
 
 interface Progress {
   readonly current: number
@@ -120,7 +121,6 @@ export function CleanupTab({ styles }: CleanupTabProps) {
   }, [filter, items])
 
   const selectedInFiltered = filtered.filter((item) => selected.has(item.id)).length
-  const hasFilter = filter.trim().length > 0
   const busy = loading || deleting
 
   const applyItems = (metas: readonly ConversationMeta[]) => {
@@ -357,16 +357,6 @@ export function CleanupTab({ styles }: CleanupTabProps) {
     })
   }
 
-  const clearFilteredSelection = () => {
-    setSelected((prev) => {
-      const next = new Set(prev)
-      for (const item of filtered) {
-        next.delete(item.id)
-      }
-      return next
-    })
-  }
-
   const clearAllSelection = () => {
     setSelected(new Set())
   }
@@ -540,10 +530,16 @@ export function CleanupTab({ styles }: CleanupTabProps) {
             </div>
             <div style={styles.row}>
               <button type="button" style={styles.ghostBtn} onClick={() => setPendingDeleteItems(null)}>
-                取消
+                <span style={styles.iconText}>
+                  <UiIcon name="x" />
+                  取消
+                </span>
               </button>
               <button type="button" style={styles.stopBtn} onClick={() => void confirmDelete()}>
-                确认删除
+                <span style={styles.iconText}>
+                  <UiIcon name="trash" />
+                  确认删除
+                </span>
               </button>
             </div>
           </div>
@@ -555,14 +551,20 @@ export function CleanupTab({ styles }: CleanupTabProps) {
           style={{ ...styles.primaryBtn, ...(busy ? styles.disabled : {}) }}
           disabled={busy}
           onClick={() => void load()}>
-          获取对话
+          <span style={styles.iconText}>
+            <UiIcon name="download" />
+            获取对话
+          </span>
         </button>
         <button
           type="button"
           style={{ ...styles.stopBtn, ...(busy || selected.size === 0 ? styles.disabled : {}) }}
           disabled={busy || selected.size === 0}
           onClick={() => void deleteSelected()}>
-          删除选中
+          <span style={styles.iconText}>
+            <UiIcon name="trash" />
+            删除选中
+          </span>
         </button>
       </div>
 
@@ -570,11 +572,17 @@ export function CleanupTab({ styles }: CleanupTabProps) {
         <div style={styles.row}>
           {deletePaused ? (
             <button type="button" style={styles.primaryBtn} onClick={() => void resumeDelete()}>
-              继续删除
+              <span style={styles.iconText}>
+                <UiIcon name="play" />
+                继续删除
+              </span>
             </button>
           ) : (
             <button type="button" style={styles.ghostBtn} onClick={() => void pauseDelete()}>
-              暂停删除
+              <span style={styles.iconText}>
+                <UiIcon name="pause" />
+                暂停删除
+              </span>
             </button>
           )}
         </div>
@@ -617,41 +625,44 @@ export function CleanupTab({ styles }: CleanupTabProps) {
         <span>{filtered.length} / {items.length} 个对话</span>
         <span>{selected.size} 已选 · 当前 {selectedInFiltered}</span>
       </div>
-      <div style={styles.hint}>{cacheText} · 每隔约 5 分钟自动同步</div>
+      <div style={styles.hint}>
+        <span style={styles.iconHint}>
+          <UiIcon name="clock" />
+          {cacheText} · 每隔约 5 分钟自动同步
+        </span>
+      </div>
 
-      {filtered.length > 0 && (
+      {(filtered.length > 0 || selected.size > 0) && (
         <div style={styles.row}>
           <button
             type="button"
             style={{
               ...styles.ghostBtn,
-              ...(busy || selectedInFiltered === filtered.length ? styles.disabled : {})
+              ...(busy || filtered.length === 0 || selectedInFiltered === filtered.length
+                ? styles.disabled
+                : {})
             }}
-            disabled={busy || selectedInFiltered === filtered.length}
+            disabled={busy || filtered.length === 0 || selectedInFiltered === filtered.length}
             onClick={toggleFiltered}>
-            选择筛选结果
+            <span style={styles.iconText}>
+              <UiIcon name="check" />
+              选择筛选结果
+            </span>
           </button>
           <button
             type="button"
             style={{
               ...styles.ghostBtn,
-              ...(busy || !hasFilter || selectedInFiltered === 0 ? styles.disabled : {})
+              ...(busy || selected.size === 0 ? styles.disabled : {})
             }}
-            disabled={busy || !hasFilter || selectedInFiltered === 0}
-            onClick={clearFilteredSelection}>
-            取消当前搜索内选择
+            disabled={busy || selected.size === 0}
+            onClick={clearAllSelection}>
+            <span style={styles.iconText}>
+              <UiIcon name="x" />
+              清空所有选择
+            </span>
           </button>
         </div>
-      )}
-
-      {selected.size > 0 && (
-        <button
-          type="button"
-          style={{ ...styles.ghostBtn, flex: "0 0 auto", ...(busy ? styles.disabled : {}) }}
-          disabled={busy}
-          onClick={clearAllSelection}>
-          清空所有选择
-        </button>
       )}
 
       <div style={receiptListStyle}>
@@ -725,9 +736,19 @@ export function CleanupTab({ styles }: CleanupTabProps) {
       </div>
 
       {filtered.length > 300 && (
-        <div style={styles.hint}>当前只渲染前 300 条；继续缩小标题筛选可定位更多结果。</div>
+        <div style={styles.hint}>
+          <span style={styles.iconHint}>
+            <UiIcon name="info" />
+            当前只渲染前 300 条；继续缩小标题筛选可定位更多结果。
+          </span>
+        </div>
       )}
-      <div style={styles.hint}>删除走 ChatGPT 后端接口，只隐藏选中的对话，不改写左侧栏 DOM。</div>
+      <div style={styles.hint}>
+        <span style={styles.iconHint}>
+          <UiIcon name="info" />
+          删除走 ChatGPT 后端接口，只隐藏选中的对话，不改写左侧栏 DOM。
+        </span>
+      </div>
     </div>
   )
 }

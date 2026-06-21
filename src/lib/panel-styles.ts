@@ -25,9 +25,10 @@ export function makeStyles(t: ThemeTokens) {
       fontFamily: FONT,
       fontSize: "13px",
       color: t.text,
-      background: t.bg,
+      background:
+        "linear-gradient(180deg, #0f0f0f 0%, #151515 42%, #0f0f0f 100%)",
       border: `1px solid ${t.border}`,
-      borderRadius: "16px",
+      borderRadius: "20px",
       boxShadow: t.shadow,
       overflow: "hidden"
     },
@@ -56,6 +57,19 @@ export function makeStyles(t: ThemeTokens) {
       padding: "4px 8px",
       borderRadius: "8px"
     },
+    iconText: {
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "6px"
+    },
+    iconHint: {
+      display: "flex",
+      alignItems: "flex-start",
+      gap: "6px",
+      textAlign: "left",
+      lineHeight: "inherit"
+    },
     tabs: {
       display: "flex",
       gap: "4px",
@@ -75,9 +89,10 @@ export function makeStyles(t: ThemeTokens) {
       cursor: "pointer"
     },
     tabActive: {
-      background: t.surface,
+      background: "#202020",
       color: t.text,
-      fontWeight: 600
+      fontWeight: 600,
+      boxShadow: "inset 0 -2px 0 #5dd62c"
     },
     body: {
       padding: "14px 16px 16px",
@@ -211,15 +226,15 @@ export function makeStyles(t: ThemeTokens) {
       gap: "8px",
       border: "1px solid transparent",
       background:
-        "linear-gradient(135deg, #0b0712, #160d22 48%, #08060d) padding-box, linear-gradient(115deg, #12091f, #2a0f4f, #6d28d9, #3b1678, #160a28, #12091f) border-box",
+        "linear-gradient(135deg, #0f0f0f, #202020 48%, #0f0f0f) padding-box, linear-gradient(115deg, #337418, #5dd62c, #337418, #0f0f0f, #337418) border-box",
       backgroundSize: "100% 100%, 260% 260%",
       backgroundPosition: "0 0, 0% 50%",
-      color: "rgba(246,241,255,0.96)",
+      color: "#f8f8f8",
       fontWeight: 600,
       fontSize: "13px",
       padding: "11px 16px",
       borderRadius: "999px",
-      boxShadow: "0 10px 34px rgba(28,13,47,0.34), 0 0 18px rgba(133,82,255,0.18)",
+      boxShadow: "0 10px 34px rgba(0,0,0,0.34), 0 0 18px rgba(93,214,44,0.22)",
       cursor: "pointer",
       fontFamily: FONT,
       animation: "cormorant-flow-border 3.8s linear infinite"

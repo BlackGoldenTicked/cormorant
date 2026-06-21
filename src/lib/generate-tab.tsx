@@ -13,6 +13,7 @@ import {
   STATUS_LABEL,
   type PanelStyles
 } from "~lib/panel-styles"
+import { UiIcon } from "~lib/ui-icons"
 
 const DEFAULT_TEMPLATE = `生成一张图片：${PLACEHOLDER}`
 
@@ -159,7 +160,10 @@ export function GenerateTab({ styles }: GenerateTabProps) {
 
       {paused && (
         <div style={styles.notice}>
-          已触发出图限流，约 {formatRemaining(remainingMs)} 后自动续跑（重试当前这一条）。
+          <span style={styles.iconHint}>
+            <UiIcon name="clock" />
+            已触发出图限流，约 {formatRemaining(remainingMs)} 后自动续跑（重试当前这一条）。
+          </span>
         </div>
       )}
 
@@ -167,45 +171,72 @@ export function GenerateTab({ styles }: GenerateTabProps) {
         {running ? (
           <>
             <button type="button" style={styles.ghostBtn} onClick={() => void pauseRun()}>
-              暂停
+              <span style={styles.iconText}>
+                <UiIcon name="pause" />
+                暂停
+              </span>
             </button>
             <button type="button" style={styles.stopBtn} onClick={() => void stopRun()}>
-              停止
+              <span style={styles.iconText}>
+                <UiIcon name="stop" />
+                停止
+              </span>
             </button>
           </>
         ) : paused ? (
           <button type="button" style={styles.stopBtn} onClick={() => void stopRun()}>
-            停止
+            <span style={styles.iconText}>
+              <UiIcon name="stop" />
+              停止
+            </span>
           </button>
         ) : manualPaused ? (
           <>
             <button type="button" style={styles.primaryBtn} onClick={() => void resumeRun()}>
-              继续
+              <span style={styles.iconText}>
+                <UiIcon name="play" />
+                继续
+              </span>
             </button>
             <button type="button" style={styles.stopBtn} onClick={() => void stopRun()}>
-              停止
+              <span style={styles.iconText}>
+                <UiIcon name="stop" />
+                停止
+              </span>
             </button>
           </>
         ) : (
           <button type="button" style={styles.primaryBtn} onClick={() => void handleStart()}>
-            开始批量出图
+            <span style={styles.iconText}>
+              <UiIcon name="camera" />
+              开始批量出图
+            </span>
           </button>
         )}
         {!busy && (
           <button type="button" style={styles.ghostBtn} onClick={() => void handleClear()}>
-            新任务
+            <span style={styles.iconText}>
+              <UiIcon name="spark" />
+              新任务
+            </span>
           </button>
         )}
         {!busy && (status === "stopped" || status === "done") && (
           <button type="button" style={styles.ghostBtn} onClick={() => void resetRun()}>
-            重置
+            <span style={styles.iconText}>
+              <UiIcon name="refresh" />
+              重置
+            </span>
           </button>
         )}
       </div>
 
       <div style={styles.hint}>
-        运行中会自动新建对话、逐条填入并回车触发出图，每轮随机等待 {minWaitSec}–
-        {maxWaitSec} 秒；若触发限流会自动暂停并按重置时间续跑。
+        <span style={styles.iconHint}>
+          <UiIcon name="info" />
+          运行中会自动新建对话、逐条填入并回车触发出图，每轮随机等待 {minWaitSec}–
+          {maxWaitSec} 秒；若触发限流会自动暂停并按重置时间续跑。
+        </span>
       </div>
     </>
   )

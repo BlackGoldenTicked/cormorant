@@ -6,6 +6,13 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { CSSProperties } from "react"
 import type { PlasmoCSConfig } from "plasmo"
+import banner1 from "data-base64:../../assets/banner/1.jpg"
+import banner2 from "data-base64:../../assets/banner/2.jpg"
+import banner3 from "data-base64:../../assets/banner/3.jpg"
+import banner4 from "data-base64:../../assets/banner/4.jpg"
+import banner5 from "data-base64:../../assets/banner/5.jpg"
+import banner6 from "data-base64:../../assets/banner/6.jpg"
+import banner7 from "data-base64:../../assets/banner/7.jpg"
 
 import { runOnLoad } from "~lib/engine"
 import { makeStyles } from "~lib/panel-styles"
@@ -14,6 +21,7 @@ import type { ThemeTokens } from "~lib/theme"
 import { GenerateTab } from "~lib/generate-tab"
 import { ExportTab } from "~lib/export-tab"
 import { CleanupTab } from "~lib/cleanup-tab"
+import { UiIcon } from "~lib/ui-icons"
 import {
   claimPanelOwner,
   getCleanupState,
@@ -33,6 +41,16 @@ export const config: PlasmoCSConfig = {
 
 type Tab = "generate" | "export" | "cleanup"
 type TaskKind = "generate" | "export" | "cleanup"
+
+const BANNERS_BY_WEEKDAY = [
+  banner1,
+  banner2,
+  banner3,
+  banner4,
+  banner5,
+  banner6,
+  banner7
+] as const
 
 const clamp01 = (value: number): number => Math.max(0, Math.min(1, value))
 
@@ -59,6 +77,11 @@ function overallProgress(generate: number, exportPct: number, cleanupPct: number
   const values = [generate, exportPct, cleanupPct].filter((value) => value > 0)
   if (values.length === 0) return 0
   return values.reduce((sum, value) => sum + value, 0) / values.length
+}
+
+function bannerForToday(): string {
+  const day = new Date().getDay()
+  return BANNERS_BY_WEEKDAY[day === 0 ? 6 : day - 1]
 }
 
 function conic(value: number, color: string, rest: string): string {
@@ -96,7 +119,7 @@ function ProgressFrame({
     right: "17px",
     bottom: "17px",
     zIndex: 2147483647,
-    filter: shellActive ? "drop-shadow(0 0 24px rgba(36,119,255,0.14))" : "none",
+    filter: shellActive ? "drop-shadow(0 0 24px rgba(93,214,44,0.18))" : "none",
     transition: "filter 240ms ease"
   }
   const content: CSSProperties = {
@@ -117,17 +140,17 @@ function ProgressFrame({
     } as CSSProperties)
   const generateRing: CSSProperties = {
     ...ringBase(-9, 20),
-    background: conic(fading.has("generate") ? 1 : generate, "#2477ff", "rgba(120,132,150,0.18)"),
+    background: conic(fading.has("generate") ? 1 : generate, "#5dd62c", "rgba(248,248,248,0.13)"),
     animation: ringAnimation("generate")
   }
   const exportRing: CSSProperties = {
     ...ringBase(-6, 18),
-    background: conic(fading.has("export") ? 1 : exportPct, "#ff3f4f", "rgba(120,132,150,0.16)"),
+    background: conic(fading.has("export") ? 1 : exportPct, "#337418", "rgba(248,248,248,0.11)"),
     animation: ringAnimation("export")
   }
   const cleanupRing: CSSProperties = {
     ...ringBase(-3, 16),
-    background: conic(fading.has("cleanup") ? 1 : cleanupPct, "#22c55e", "rgba(120,132,150,0.14)"),
+    background: conic(fading.has("cleanup") ? 1 : cleanupPct, "#f8f8f8", "rgba(248,248,248,0.09)"),
     animation: ringAnimation("cleanup")
   }
   const dotBase: CSSProperties = {
@@ -151,8 +174,8 @@ function ProgressFrame({
               style={{
                 ...dotBase,
                 right: "52px",
-                color: "#2477ff",
-                background: "#2477ff",
+                color: "#5dd62c",
+                background: "#5dd62c",
                 animation: ringAnimation("generate")
               }}
             />
@@ -162,8 +185,8 @@ function ProgressFrame({
               style={{
                 ...dotBase,
                 right: "36px",
-                color: "#ff3f4f",
-                background: "#ff3f4f",
+                color: "#337418",
+                background: "#337418",
                 animation: ringAnimation("export")
               }}
             />
@@ -173,8 +196,8 @@ function ProgressFrame({
               style={{
                 ...dotBase,
                 right: "20px",
-                color: "#22c55e",
-                background: "#22c55e",
+                color: "#f8f8f8",
+                background: "#f8f8f8",
                 animation: ringAnimation("cleanup")
               }}
             />
@@ -210,6 +233,43 @@ const panelMotionCss = `
   .cormorant-party-emoji { animation-duration: 1ms !important; }
 }
 `
+
+const bannerStyle: CSSProperties = {
+  position: "relative",
+  flex: "0 0 auto",
+  height: "200px",
+  backgroundSize: "cover",
+  backgroundPosition: "center",
+  overflow: "hidden"
+}
+
+const bannerShadeStyle: CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  background:
+    "linear-gradient(180deg, rgba(15,15,15,0.18), rgba(15,15,15,0.08) 42%, rgba(15,15,15,0.58))",
+  pointerEvents: "none"
+}
+
+const bannerHeaderStyle: CSSProperties = {
+  position: "relative",
+  zIndex: 1,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  padding: "12px 14px"
+}
+
+const bannerTabsStyle: CSSProperties = {
+  position: "absolute",
+  left: "14px",
+  right: "14px",
+  bottom: "14px",
+  zIndex: 1,
+  display: "grid",
+  gridTemplateColumns: "repeat(3, 1fr)",
+  gap: "8px"
+}
 
 const partyPieces = [
   ["-118px", "-58px", "-22deg", "0.9"],
@@ -346,6 +406,7 @@ function PanelContent() {
   const exportPct = exportProgress(exportState)
   const cleanupPct = cleanupProgress(cleanupState)
   const totalPct = overallProgress(generatePct, exportPct, cleanupPct)
+  const banner = useMemo(bannerForToday, [])
   const hasActiveTask =
     runState?.status === "running" ||
     runState?.status === "paused" ||
@@ -361,9 +422,15 @@ function PanelContent() {
         <style>{panelMotionCss}</style>
         <button
           type="button"
-          style={styles.collapsedPill}
+          style={{
+            ...styles.collapsedPill,
+            width: totalPct > 0 ? "auto" : "42px",
+            height: "42px",
+            padding: totalPct > 0 ? styles.collapsedPill.padding : "0",
+            justifyContent: "center"
+          }}
           onClick={() => setCollapsed(false)}>
-          鸬鹚
+          <UiIcon name="spark" style={{ width: "17px", height: "17px" }} />
           {totalPct > 0 && (
             <span style={{ fontVariantNumeric: "tabular-nums", opacity: 0.72 }}>
               {Math.round(totalPct * 100)}%
@@ -375,7 +442,25 @@ function PanelContent() {
   }
 
   const tabStyle = (id: Tab) =>
-    id === tab ? { ...styles.tab, ...styles.tabActive } : styles.tab
+    id === tab
+      ? {
+          ...styles.tab,
+          ...styles.tabActive,
+          border: "1px solid rgba(93,214,44,0.38)",
+          color: "#f8f8f8",
+          background: "rgba(32,32,32,0.82)",
+          backdropFilter: "blur(14px)",
+          WebkitBackdropFilter: "blur(14px)"
+        }
+      : {
+          ...styles.tab,
+          border: "1px solid rgba(248,248,248,0.2)",
+          color: "rgba(248,248,248,0.86)",
+          background: "rgba(248,248,248,0.18)",
+          backdropFilter: "blur(14px)",
+          WebkitBackdropFilter: "blur(14px)",
+          boxShadow: "inset 0 1px 0 rgba(248,248,248,0.22)"
+        }
 
   return (
     <ProgressFrame
@@ -395,34 +480,57 @@ function PanelContent() {
         zIndex: "auto"
       }}>
       {burstId > 0 && <CompletionBurst id={burstId} />}
-      <div style={styles.header}>
-        <span style={styles.title}>
-          <span>鸬鹚 Cormorant</span>
-          {totalPct > 0 && (
-            <span style={{ fontSize: "12px", color: "inherit", opacity: 0.62 }}>
-              {Math.round(totalPct * 100)}%
-            </span>
-          )}
-        </span>
-        <button
-          type="button"
-          style={styles.iconBtn}
-          title="收起"
-          onClick={() => setCollapsed(true)}>
-          —
-        </button>
-      </div>
+      <div style={{ ...bannerStyle, backgroundImage: `url(${banner})` }}>
+        <div style={bannerShadeStyle} />
+        <div style={bannerHeaderStyle}>
+          <span
+            style={{
+              ...styles.title,
+              color: "#f8f8f8",
+              textShadow: "0 2px 14px rgba(0,0,0,0.45)"
+            }}>
+            <span>鸬鹚 Cormorant</span>
+            {totalPct > 0 && (
+              <span style={{ fontSize: "12px", color: "inherit", opacity: 0.72 }}>
+                {Math.round(totalPct * 100)}%
+              </span>
+            )}
+          </span>
+          <button
+            type="button"
+            style={{
+              ...styles.iconBtn,
+              color: "#f8f8f8",
+              background: "rgba(15,15,15,0.28)",
+              backdropFilter: "blur(10px)",
+              WebkitBackdropFilter: "blur(10px)"
+            }}
+            title="收起"
+            onClick={() => setCollapsed(true)}>
+            —
+          </button>
+        </div>
 
-      <div style={styles.tabs}>
-        <button type="button" style={tabStyle("generate")} onClick={() => setTab("generate")}>
-          批量出图
-        </button>
-        <button type="button" style={tabStyle("export")} onClick={() => setTab("export")}>
-          导出对话
-        </button>
-        <button type="button" style={tabStyle("cleanup")} onClick={() => setTab("cleanup")}>
-          清理对话
-        </button>
+        <div style={bannerTabsStyle}>
+          <button type="button" style={tabStyle("generate")} onClick={() => setTab("generate")}>
+            <span style={styles.iconText}>
+              <UiIcon name="camera" />
+              批量出图
+            </span>
+          </button>
+          <button type="button" style={tabStyle("export")} onClick={() => setTab("export")}>
+            <span style={styles.iconText}>
+              <UiIcon name="archive" />
+              导出对话
+            </span>
+          </button>
+          <button type="button" style={tabStyle("cleanup")} onClick={() => setTab("cleanup")}>
+            <span style={styles.iconText}>
+              <UiIcon name="trash" />
+              清理对话
+            </span>
+          </button>
+        </div>
       </div>
 
       <div style={styles.body}>

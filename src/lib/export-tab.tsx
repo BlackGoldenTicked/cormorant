@@ -13,6 +13,7 @@ import {
 import type { PanelStyles } from "~lib/panel-styles"
 import { getExportState, watchExportState } from "~lib/storage"
 import type { ExportMode, ExportRunState } from "~lib/storage"
+import { UiIcon } from "~lib/ui-icons"
 
 interface Progress {
   readonly label: string
@@ -128,15 +129,24 @@ export function ExportTab({ styles }: ExportTabProps) {
         <div style={styles.row}>
           {exportPaused ? (
             <button type="button" style={styles.primaryBtn} onClick={() => void resumeExport()}>
-              继续
+              <span style={styles.iconText}>
+                <UiIcon name="play" />
+                继续
+              </span>
             </button>
           ) : (
             <button type="button" style={styles.ghostBtn} onClick={() => void pauseExport()}>
-              暂停
+              <span style={styles.iconText}>
+                <UiIcon name="pause" />
+                暂停
+              </span>
             </button>
           )}
           <button type="button" style={styles.stopBtn} onClick={() => void handleCancel()}>
-            取消
+            <span style={styles.iconText}>
+              <UiIcon name="x" />
+              取消
+            </span>
           </button>
         </div>
       </div>
@@ -168,15 +178,21 @@ export function ExportTab({ styles }: ExportTabProps) {
 
       {failedCount > 0 && (
         <div style={styles.notice}>
-          有 {failedCount} 个对话内容下载失败，是否修复下载？
-          {latestFailed?.error ? ` 最近错误：${latestFailed.error}` : ""}
+          <span style={styles.iconHint}>
+            <UiIcon name="info" />
+            有 {failedCount} 个对话内容下载失败，是否修复下载？
+            {latestFailed?.error ? ` 最近错误：${latestFailed.error}` : ""}
+          </span>
           <div style={{ marginTop: "8px", display: "flex" }}>
             <button
               type="button"
               style={{ ...styles.ghostBtn, ...(exporting ? styles.disabled : {}) }}
               disabled={exporting}
               onClick={() => void handleRepair()}>
-              修复失败下载
+              <span style={styles.iconText}>
+                <UiIcon name="refresh" />
+                修复失败下载
+              </span>
             </button>
           </div>
         </div>
@@ -188,20 +204,29 @@ export function ExportTab({ styles }: ExportTabProps) {
           style={{ ...styles.primaryBtn, ...(exporting ? styles.disabled : {}) }}
           disabled={exporting}
           onClick={() => void handleExport()}>
-          继续导出
+          <span style={styles.iconText}>
+            <UiIcon name="download" />
+            继续导出
+          </span>
         </button>
         <button
           type="button"
           style={{ ...styles.ghostBtn, ...(exporting ? styles.disabled : {}) }}
           disabled={exporting}
           onClick={() => void handleClear()}>
-          清除记录
+          <span style={styles.iconText}>
+            <UiIcon name="trash" />
+            清除记录
+          </span>
         </button>
       </div>
 
       {error && <div style={styles.error}>{error}</div>}
       <div style={styles.hint}>
-        已完成的对话会跳过；合包导出会复用本地缓存生成完整压缩包。
+        <span style={styles.iconHint}>
+          <UiIcon name="info" />
+          已完成的对话会跳过；合包导出会复用本地缓存生成完整压缩包。
+        </span>
       </div>
     </>
   )

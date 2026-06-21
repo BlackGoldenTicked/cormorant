@@ -46,43 +46,43 @@ export interface ThemeTokens {
 }
 
 const LIGHT: ThemeTokens = {
-  bg: "#ffffff",
-  surface: "#f9f9f9",
-  hover: "#ececec",
-  text: "#0d0d0d",
-  text2: "#5d5d5d",
-  text3: "#8f8f8f",
-  border: "#e5e5e5",
-  borderStrong: "#cdcdcd",
-  accent: "#0d0d0d",
-  accentText: "#ffffff",
+  bg: "#0f0f0f",
+  surface: "#202020",
+  hover: "#337418",
+  text: "#f8f8f8",
+  text2: "rgba(248,248,248,0.72)",
+  text3: "rgba(248,248,248,0.46)",
+  border: "rgba(248,248,248,0.12)",
+  borderStrong: "#337418",
+  accent: "#5dd62c",
+  accentText: "#0f0f0f",
   danger: "#e02e2a",
-  dangerBg: "#fef2f2",
-  dangerBorder: "#f3c5c4",
-  noticeBg: "#fff7ed",
-  noticeBorder: "#fed7aa",
-  noticeText: "#9a3412",
-  shadow: "0 12px 32px rgba(0,0,0,0.12)"
+  dangerBg: "rgba(224,46,42,0.14)",
+  dangerBorder: "rgba(224,46,42,0.38)",
+  noticeBg: "rgba(93,214,44,0.1)",
+  noticeBorder: "rgba(93,214,44,0.3)",
+  noticeText: "#5dd62c",
+  shadow: "0 18px 48px rgba(0,0,0,0.36), 0 0 28px rgba(51,116,24,0.18)"
 }
 
 const DARK: ThemeTokens = {
-  bg: "#2f2f2f",
-  surface: "#212121",
-  hover: "#424242",
-  text: "#ececec",
-  text2: "#b4b4b4",
-  text3: "#8e8e8e",
-  border: "#454545",
-  borderStrong: "#5e5e5e",
-  accent: "#ffffff",
-  accentText: "#0d0d0d",
+  bg: "#0f0f0f",
+  surface: "#202020",
+  hover: "#337418",
+  text: "#f8f8f8",
+  text2: "rgba(248,248,248,0.72)",
+  text3: "rgba(248,248,248,0.46)",
+  border: "rgba(248,248,248,0.12)",
+  borderStrong: "#337418",
+  accent: "#5dd62c",
+  accentText: "#0f0f0f",
   danger: "#f4655f",
   dangerBg: "rgba(239,68,68,0.14)",
   dangerBorder: "rgba(239,68,68,0.4)",
-  noticeBg: "rgba(217,119,6,0.16)",
-  noticeBorder: "rgba(217,119,6,0.45)",
-  noticeText: "#fbbf80",
-  shadow: "0 12px 32px rgba(0,0,0,0.5)"
+  noticeBg: "rgba(93,214,44,0.1)",
+  noticeBorder: "rgba(93,214,44,0.3)",
+  noticeText: "#5dd62c",
+  shadow: "0 18px 48px rgba(0,0,0,0.46), 0 0 28px rgba(51,116,24,0.2)"
 }
 
 /** 取对应主题的设计令牌。 */
